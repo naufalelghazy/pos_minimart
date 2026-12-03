@@ -45,6 +45,24 @@ Folder ini berisi laporan **code review individu** terhadap aplikasi **POS Minim
 
 > 💡 **Disarankan:** gunakan file **PDF** untuk pengumpulan tugas, dan file **DOCX** jika perlu melakukan perubahan sebelum dikumpulkan.
 
+### 📸 Dokumentasi Screenshot
+
+Laporan versi PDF dan DOCX sudah dilengkapi **11 screenshot halaman aplikasi** yang diambil otomatis menggunakan **Playwright MCP**:
+
+| No | Halaman | File |
+|---:|---|---|
+| 1 | Login | `screenshots/01-halaman-login.png` |
+| 2 | Dashboard Admin | `screenshots/02-dashboard-admin.png` |
+| 3 | Point of Sale (POS) | `screenshots/03-halaman-pos.png` |
+| 4 | Keranjang & Perhitungan | `screenshots/04-keranjang-pos.png` |
+| 5 | Struk Transaksi | `screenshots/05-struk-transaksi.png` |
+| 6 | Laporan Penjualan | `screenshots/06-laporan-penjualan.png` |
+| 7 | Pembelian | `screenshots/07-halaman-pembelian.png` |
+| 8 | Manajemen Stok | `screenshots/08-manajemen-stok.png` |
+| 9 | Payment | `screenshots/09-halaman-payment.png` |
+| 10 | Data Barang | `screenshots/10-data-barang.png` |
+| 11 | Pengaturan | `screenshots/11-pengaturan.png` |
+
 ---
 
 ## 🔍 Temuan Utama
@@ -178,7 +196,8 @@ pos_minimart/
 │   ├── LAPORAN_CODE_REVIEW.pdf       ← versi final
 │   ├── LAPORAN_CODE_REVIEW.docx      ← versi editable
 │   ├── LAPORAN_CODE_REVIEW.md        ← sumber Markdown
-│   └── LAPORAN_CODE_REVIEW.html      ← versi web
+│   ├── LAPORAN_CODE_REVIEW.html      ← versi web
+│   └── screenshots/                  ← 11 screenshot halaman aplikasi
 │
 ├── tests/
 │   └── code_review_test.php          ← regression test

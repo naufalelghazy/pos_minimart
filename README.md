@@ -96,6 +96,7 @@ Project ini sudah melalui perbaikan berdasarkan hasil code review:
 | Frontend | HTML, CSS, JavaScript |
 | Web Server | Apache (XAMPP) atau PHP Built-in Server |
 | Pengujian | PHP CLI + cURL regression test |
+| Dokumentasi UI | Playwright MCP (`@playwright/mcp`) + Google Chrome headless |
 
 ---
 
@@ -286,7 +287,7 @@ pos_minimart/
 | 🔵 Rendah | 2 |
 | **Total** | **12** |
 
-Dokumen lengkap berisi analisis, bukti pengujian, perbaikan, dan regression test tersedia di folder [`laporan/`](laporan/).
+Dokumen lengkap berisi analisis, bukti pengujian, perbaikan, dan regression test tersedia di folder [`laporan/`](laporan/). Laporan PDF/DOCX juga dilengkapi **11 screenshot antarmuka** yang diambil otomatis menggunakan **Playwright MCP**.
 
 ---
 

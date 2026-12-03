@@ -108,6 +108,29 @@
     }
     strong { color: #0f172a; }
     a { color: #0f766e; }
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 14px auto 4px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+        page-break-inside: avoid;
+    }
+    p > em:only-child {
+        display: block;
+        text-align: center;
+        color: #64748b;
+        font-size: 9pt;
+        margin: 0 0 20px;
+    }
+    h4 {
+        font-size: 11pt;
+        color: #115e59;
+        margin: 20px 0 6px;
+        page-break-after: avoid;
+    }
     @media print {
         body { padding: 0; font-size: 10pt; }
         h1 { margin-top: 40mm; }
@@ -204,6 +227,10 @@
 <td><strong>Database verification</strong></td>
 <td>Memeriksa langsung isi tabel <code>penjualan</code>, <code>detail_penjualan</code>, <code>pembelian</code>, <code>barang</code>, dan tabel audit.</td>
 </tr>
+<tr>
+<td><strong>Dokumentasi antarmuka</strong></td>
+<td>Mengambil screenshot halaman aplikasi secara otomatis menggunakan <strong>Playwright MCP</strong>.</td>
+</tr>
 </tbody>
 </table>
 <h3>1.5 Lingkungan Pengujian</h3>
@@ -233,7 +260,11 @@
 </tr>
 <tr>
 <td>Alat Uji</td>
-<td>cURL, browser, PHP CLI, dan query SQL langsung</td>
+<td>cURL, browser, PHP CLI, query SQL langsung, dan <strong>Playwright MCP</strong></td>
+</tr>
+<tr>
+<td>Alat Screenshot</td>
+<td>Playwright MCP (<code>@playwright/mcp</code>) dengan browser Chrome headless</td>
 </tr>
 <tr>
 <td>Akun Uji</td>
@@ -299,6 +330,41 @@
 <li>Pembelian diterima (stok bertambah) atau ditolak (stok tidak berubah).</li>
 <li>Admin melihat laporan dan struk.</li>
 </ol>
+<h3>2.3 Dokumentasi Antarmuka Aplikasi</h3>
+<p>Screenshot berikut diambil langsung dari aplikasi yang berjalan menggunakan <strong>Playwright MCP</strong> pada resolusi desktop 1440 × 900 px (beberapa halaman menggunakan tinggi/lebar tambahan agar seluruh konten terlihat). Data yang tampil merupakan data uji yang dibuat untuk keperluan dokumentasi.</p>
+<h4>2.3.1 Halaman Login</h4>
+<p><img alt="Halaman Login" src="screenshots/01-halaman-login.png"></p>
+<p><em>Gambar 2.1 — Halaman login dengan form username, password, dan informasi akun demo.</em></p>
+<h4>2.3.2 Dashboard Admin</h4>
+<p><img alt="Dashboard Admin" src="screenshots/02-dashboard-admin.png"></p>
+<p><em>Gambar 2.2 — Dashboard admin menampilkan ringkasan penjualan hari ini, jumlah transaksi, total barang, stok minimum, dan aktivitas terbaru.</em></p>
+<h4>2.3.3 Halaman Point of Sale (POS)</h4>
+<p><img alt="Halaman POS" src="screenshots/03-halaman-pos.png"></p>
+<p><em>Gambar 2.3 — Halaman POS dengan daftar barang, pencarian, dan panel keranjang belanja.</em></p>
+<h4>2.3.4 Keranjang dan Perhitungan Transaksi</h4>
+<p><img alt="Keranjang POS" src="screenshots/04-keranjang-pos.png"></p>
+<p><em>Gambar 2.4 — Keranjang berisi dua jenis barang, diskon, PPN 10%, total, customer, metode pembayaran, jumlah bayar, dan kembalian.</em></p>
+<h4>2.3.5 Struk Transaksi</h4>
+<p><img alt="Struk Transaksi" src="screenshots/05-struk-transaksi.png"></p>
+<p><em>Gambar 2.5 — Struk hasil transaksi yang menampilkan nomor transaksi, kasir, rincian barang, subtotal, PPN, total, pembayaran, dan kembalian.</em></p>
+<h4>2.3.6 Laporan Penjualan</h4>
+<p><img alt="Laporan Penjualan" src="screenshots/06-laporan-penjualan.png"></p>
+<p><em>Gambar 2.6 — Laporan penjualan dengan filter tanggal, ringkasan total penjualan, jumlah transaksi, rata-rata transaksi, dan detail transaksi.</em></p>
+<h4>2.3.7 Halaman Pembelian</h4>
+<p><img alt="Halaman Pembelian" src="screenshots/07-halaman-pembelian.png"></p>
+<p><em>Gambar 2.7 — Form pembelian barang dari vendor beserta tabel daftar pembelian.</em></p>
+<h4>2.3.8 Manajemen Stok</h4>
+<p><img alt="Manajemen Stok" src="screenshots/08-manajemen-stok.png"></p>
+<p><em>Gambar 2.8 — Halaman manajemen stok dengan filter, form penyesuaian stok, alasan penyesuaian, dan daftar stok barang.</em></p>
+<h4>2.3.9 Halaman Payment</h4>
+<p><img alt="Halaman Payment" src="screenshots/09-halaman-payment.png"></p>
+<p><em>Gambar 2.9 — Halaman master payment yang sebelumnya mengalami fatal error karena tabel belum tersedia.</em></p>
+<h4>2.3.10 Data Barang</h4>
+<p><img alt="Data Barang" src="screenshots/10-data-barang.png"></p>
+<p><em>Gambar 2.10 — Form tambah data barang dengan kategori, satuan, harga beli, harga jual, diskon, stok, stok minimum, dan tanggal kedaluwarsa.</em></p>
+<h4>2.3.11 Pengaturan Aplikasi</h4>
+<p><img alt="Pengaturan Aplikasi" src="screenshots/11-pengaturan.png"></p>
+<p><em>Gambar 2.11 — Halaman pengaturan untuk nama toko, alamat, kontak, PPN, footer struk, dan tema warna aplikasi.</em></p>
 <hr>
 <h2>BAB III — HASIL CODE REVIEW</h2>
 <h3>3.1 Ringkasan Temuan</h3>
@@ -949,6 +1015,10 @@ Stok tetap 13.
 <tr>
 <td><code>tests/code_review_test.php</code></td>
 <td>Regression test otomatis</td>
+</tr>
+<tr>
+<td><code>laporan/screenshots/*.png</code></td>
+<td>11 screenshot antarmuka aplikasi (Playwright MCP)</td>
 </tr>
 </tbody>
 </table>

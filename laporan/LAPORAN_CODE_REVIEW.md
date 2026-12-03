@@ -53,6 +53,7 @@ Ruang lingkup review difokuskan pada:
 | **Black-box testing** | Menguji aplikasi melalui HTTP request menggunakan cURL dan halaman web lokal. |
 | **Regression testing** | Menjalankan ulang skenario setelah perbaikan untuk memastikan bug tidak muncul kembali. |
 | **Database verification** | Memeriksa langsung isi tabel `penjualan`, `detail_penjualan`, `pembelian`, `barang`, dan tabel audit. |
+| **Dokumentasi antarmuka** | Mengambil screenshot halaman aplikasi secara otomatis menggunakan **Playwright MCP**. |
 
 ### 1.5 Lingkungan Pengujian
 
@@ -62,7 +63,8 @@ Ruang lingkup review difokuskan pada:
 | PHP | 8.2.12 |
 | Database | MariaDB 10.4.32 (XAMPP) |
 | Web Server | PHP Built-in Server (`php -S 127.0.0.1:8080`) |
-| Alat Uji | cURL, browser, PHP CLI, dan query SQL langsung |
+| Alat Uji | cURL, browser, PHP CLI, query SQL langsung, dan **Playwright MCP** |
+| Alat Screenshot | Playwright MCP (`@playwright/mcp`) dengan browser Chrome headless |
 | Akun Uji | `admin / password` |
 
 ---
@@ -91,6 +93,76 @@ Ruang lingkup review difokuskan pada:
 4. Gudang membuat pembelian dari vendor.
 5. Pembelian diterima (stok bertambah) atau ditolak (stok tidak berubah).
 6. Admin melihat laporan dan struk.
+
+### 2.3 Dokumentasi Antarmuka Aplikasi
+
+Screenshot berikut diambil langsung dari aplikasi yang berjalan menggunakan **Playwright MCP** pada resolusi desktop 1440 × 900 px (beberapa halaman menggunakan tinggi/lebar tambahan agar seluruh konten terlihat). Data yang tampil merupakan data uji yang dibuat untuk keperluan dokumentasi.
+
+#### 2.3.1 Halaman Login
+
+![Halaman Login](screenshots/01-halaman-login.png)
+
+*Gambar 2.1 — Halaman login dengan form username, password, dan informasi akun demo.*
+
+#### 2.3.2 Dashboard Admin
+
+![Dashboard Admin](screenshots/02-dashboard-admin.png)
+
+*Gambar 2.2 — Dashboard admin menampilkan ringkasan penjualan hari ini, jumlah transaksi, total barang, stok minimum, dan aktivitas terbaru.*
+
+#### 2.3.3 Halaman Point of Sale (POS)
+
+![Halaman POS](screenshots/03-halaman-pos.png)
+
+*Gambar 2.3 — Halaman POS dengan daftar barang, pencarian, dan panel keranjang belanja.*
+
+#### 2.3.4 Keranjang dan Perhitungan Transaksi
+
+![Keranjang POS](screenshots/04-keranjang-pos.png)
+
+*Gambar 2.4 — Keranjang berisi dua jenis barang, diskon, PPN 10%, total, customer, metode pembayaran, jumlah bayar, dan kembalian.*
+
+#### 2.3.5 Struk Transaksi
+
+![Struk Transaksi](screenshots/05-struk-transaksi.png)
+
+*Gambar 2.5 — Struk hasil transaksi yang menampilkan nomor transaksi, kasir, rincian barang, subtotal, PPN, total, pembayaran, dan kembalian.*
+
+#### 2.3.6 Laporan Penjualan
+
+![Laporan Penjualan](screenshots/06-laporan-penjualan.png)
+
+*Gambar 2.6 — Laporan penjualan dengan filter tanggal, ringkasan total penjualan, jumlah transaksi, rata-rata transaksi, dan detail transaksi.*
+
+#### 2.3.7 Halaman Pembelian
+
+![Halaman Pembelian](screenshots/07-halaman-pembelian.png)
+
+*Gambar 2.7 — Form pembelian barang dari vendor beserta tabel daftar pembelian.*
+
+#### 2.3.8 Manajemen Stok
+
+![Manajemen Stok](screenshots/08-manajemen-stok.png)
+
+*Gambar 2.8 — Halaman manajemen stok dengan filter, form penyesuaian stok, alasan penyesuaian, dan daftar stok barang.*
+
+#### 2.3.9 Halaman Payment
+
+![Halaman Payment](screenshots/09-halaman-payment.png)
+
+*Gambar 2.9 — Halaman master payment yang sebelumnya mengalami fatal error karena tabel belum tersedia.*
+
+#### 2.3.10 Data Barang
+
+![Data Barang](screenshots/10-data-barang.png)
+
+*Gambar 2.10 — Form tambah data barang dengan kategori, satuan, harga beli, harga jual, diskon, stok, stok minimum, dan tanggal kedaluwarsa.*
+
+#### 2.3.11 Pengaturan Aplikasi
+
+![Pengaturan Aplikasi](screenshots/11-pengaturan.png)
+
+*Gambar 2.11 — Halaman pengaturan untuk nama toko, alamat, kontak, PPN, footer struk, dan tema warna aplikasi.*
 
 ---
 
@@ -540,6 +612,7 @@ id | status   | alasan_tolak
 | `database/schema.sql` | Kolom/tabel baru |
 | `database/migration_code_review.sql` | Migrasi untuk database lama |
 | `tests/code_review_test.php` | Regression test otomatis |
+| `laporan/screenshots/*.png` | 11 screenshot antarmuka aplikasi (Playwright MCP) |
 
 ### B. Cara Menjalankan Aplikasi dan Pengujian
 
