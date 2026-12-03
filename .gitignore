@@ -1,0 +1,20 @@
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Logs & temp
+*.log
+*.tmp
+*.bak
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Local environment overrides
+.env
+.env.local

@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Code Review Individu - POS Minimart</title>
+<style>
+    @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.55;
+        color: #1e293b;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px 32px 60px;
+        background: #ffffff;
+    }
+    h1 {
+        font-size: 24pt;
+        line-height: 1.2;
+        text-align: center;
+        color: #0f766e;
+        margin: 60px 0 8px;
+        letter-spacing: .5px;
+    }
+    h1 + h2 {
+        text-align: center;
+        font-size: 17pt;
+        color: #334155;
+        margin-top: 0;
+        margin-bottom: 50px;
+        font-weight: 500;
+    }
+    h2 {
+        font-size: 15pt;
+        color: #0f766e;
+        border-bottom: 2.5px solid #10b981;
+        padding-bottom: 6px;
+        margin-top: 30px;
+        page-break-after: avoid;
+    }
+    h3 {
+        font-size: 12pt;
+        color: #115e59;
+        margin-top: 22px;
+        page-break-after: avoid;
+    }
+    p { margin: 7px 0; text-align: justify; }
+    ul, ol { margin: 8px 0 8px 22px; padding-left: 8px; }
+    li { margin: 4px 0; }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0 18px;
+        font-size: 9.3pt;
+        page-break-inside: auto;
+    }
+    tr { page-break-inside: avoid; page-break-after: auto; }
+    th {
+        background: #0f766e;
+        color: #ffffff;
+        font-weight: 600;
+        text-align: left;
+    }
+    th, td {
+        border: 1px solid #cbd5e1;
+        padding: 6px 8px;
+        vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    code {
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        background: #f1f5f9;
+        color: #be123c;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 9pt;
+    }
+    pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 8.8pt;
+        line-height: 1.45;
+        page-break-inside: avoid;
+    }
+    pre code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        font-size: inherit;
+    }
+    blockquote {
+        border-left: 4px solid #10b981;
+        margin: 12px 0;
+        padding: 8px 16px;
+        background: #ecfdf5;
+        color: #065f46;
+    }
+    hr {
+        border: none;
+        border-top: 1px solid #cbd5e1;
+        margin: 26px 0;
+    }
+    strong { color: #0f172a; }
+    a { color: #0f766e; }
+    @media print {
+        body { padding: 0; font-size: 10pt; }
+        h1 { margin-top: 40mm; }
+        h2 { page-break-before: auto; }
+        pre { white-space: pre-wrap; }
+    }
+</style>
+</head>
+<body>
+<h1>LAPORAN CODE REVIEW INDIVIDU</h1>
+<h2>Aplikasi POS Minimart</h2>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Identitas</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nama</strong></td>
+<td><strong>Muhammad Naufal Nurelghazy</strong></td>
+</tr>
+<tr>
+<td><strong>Kelas</strong></td>
+<td><strong>IF-2-KM</strong></td>
+</tr>
+<tr>
+<td><strong>NIM</strong></td>
+<td><strong>4112755201250129</strong></td>
+</tr>
+<tr>
+<td><strong>Mata Kuliah</strong></td>
+<td><strong>Proyek Web</strong></td>
+</tr>
+<tr>
+<td><strong>Dosen</strong></td>
+<td><strong>Deden</strong></td>
+</tr>
+<tr>
+<td><strong>Tanggal</strong></td>
+<td>3 Desember 2026</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr>
+<h2>BAB I — PENDAHULUAN</h2>
+<h3>1.1 Latar Belakang</h3>
+<p>Aplikasi POS Minimart merupakan aplikasi Point of Sale berbasis PHP dan MySQL yang digunakan untuk mengelola penjualan, pembelian, stok barang, pelanggan, vendor, serta laporan transaksi. Aplikasi ini memiliki beberapa level pengguna, yaitu Admin, Kasir, dan Gudang.</p>
+<p>Sebagai bagian dari tugas Proyek Web, dilakukan <strong>code review individu</strong> untuk mengevaluasi kualitas source code dan perilaku aplikasi. Code review tidak hanya membaca kode, tetapi juga melakukan pengujian, menemukan kesalahan, memberikan kritik, memperbaiki temuan, lalu mendemonstrasikan hasil pengujian dan perbaikan.</p>
+<h3>1.2 Tujuan</h3>
+<ol>
+<li>Menguji fungsi utama aplikasi POS Minimart.</li>
+<li>Menemukan kesalahan, celah keamanan, dan kekurangan pada source code.</li>
+<li>Memberikan kritik serta komentar terhadap hasil pengujian.</li>
+<li>Melakukan perbaikan berdasarkan temuan.</li>
+<li>Mendemonstrasikan hasil pengujian sebelum dan sesudah perbaikan.</li>
+</ol>
+<h3>1.3 Ruang Lingkup</h3>
+<p>Ruang lingkup review difokuskan pada:</p>
+<ul>
+<li>Proses autentikasi dan session.</li>
+<li>Transaksi penjualan (POS): perhitungan total, PPN, diskon, pembayaran, dan stok.</li>
+<li>Transaksi pembelian: pembuatan, penerimaan, dan penolakan pembelian.</li>
+<li>Manajemen stok.</li>
+<li>Struk transaksi.</li>
+<li>Halaman pendukung yang mengalami error: Payment dan Registrasi Mahasiswa.</li>
+<li>Keamanan dasar: CSRF, validasi server-side, dan penanganan error.</li>
+</ul>
+<h3>1.4 Metode Pengujian</h3>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Static review</strong></td>
+<td>Membaca source code PHP, model, query SQL, dan schema database.</td>
+</tr>
+<tr>
+<td><strong>Black-box testing</strong></td>
+<td>Menguji aplikasi melalui HTTP request menggunakan cURL dan halaman web lokal.</td>
+</tr>
+<tr>
+<td><strong>Regression testing</strong></td>
+<td>Menjalankan ulang skenario setelah perbaikan untuk memastikan bug tidak muncul kembali.</td>
+</tr>
+<tr>
+<td><strong>Database verification</strong></td>
+<td>Memeriksa langsung isi tabel <code>penjualan</code>, <code>detail_penjualan</code>, <code>pembelian</code>, <code>barang</code>, dan tabel audit.</td>
+</tr>
+</tbody>
+</table>
+<h3>1.5 Lingkungan Pengujian</h3>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Spesifikasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sistem Operasi</td>
+<td>Windows</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>8.2.12</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MariaDB 10.4.32 (XAMPP)</td>
+</tr>
+<tr>
+<td>Web Server</td>
+<td>PHP Built-in Server (<code>php -S 127.0.0.1:8080</code>)</td>
+</tr>
+<tr>
+<td>Alat Uji</td>
+<td>cURL, browser, PHP CLI, dan query SQL langsung</td>
+</tr>
+<tr>
+<td>Akun Uji</td>
+<td><code>admin / password</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>BAB II — PROFIL APLIKASI</h2>
+<h3>2.1 Struktur Utama</h3>
+<table>
+<thead>
+<tr>
+<th>Folder/File</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config/</code></td>
+<td>Konfigurasi aplikasi, session, dan koneksi database.</td>
+</tr>
+<tr>
+<td><code>models/</code></td>
+<td>Model untuk User, Barang, Penjualan, Pembelian, Customer, Vendor, dan lainnya.</td>
+</tr>
+<tr>
+<td><code>database/</code></td>
+<td>Schema dan data awal aplikasi.</td>
+</tr>
+<tr>
+<td><code>penjualan.php</code></td>
+<td>Halaman POS dan proses checkout.</td>
+</tr>
+<tr>
+<td><code>pembelian.php</code></td>
+<td>Halaman pembelian dan proses penerimaan/penolakan.</td>
+</tr>
+<tr>
+<td><code>stok.php</code></td>
+<td>Manajemen dan penyesuaian stok.</td>
+</tr>
+<tr>
+<td><code>struk.php</code></td>
+<td>Cetak struk penjualan.</td>
+</tr>
+<tr>
+<td><code>payment.php</code></td>
+<td>CRUD metode/master pembayaran.</td>
+</tr>
+<tr>
+<td><code>register.php</code></td>
+<td>Registrasi akun mahasiswa.</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Alur Bisnis yang Diuji</h3>
+<ol>
+<li>Pengguna login sesuai role.</li>
+<li>Kasir memilih barang, mengatur jumlah dan diskon, lalu membayar.</li>
+<li>Sistem menyimpan transaksi, detail transaksi, dan mengurangi stok.</li>
+<li>Gudang membuat pembelian dari vendor.</li>
+<li>Pembelian diterima (stok bertambah) atau ditolak (stok tidak berubah).</li>
+<li>Admin melihat laporan dan struk.</li>
+</ol>
+<hr>
+<h2>BAB III — HASIL CODE REVIEW</h2>
+<h3>3.1 Ringkasan Temuan</h3>
+<p>Ditemukan <strong>12 temuan</strong> dengan rincian:</p>
+<table>
+<thead>
+<tr>
+<th>Tingkat</th>
+<th>Jumlah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kritis</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Tinggi</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Sedang</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Rendah</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Daftar Temuan</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tingkat</th>
+<th>Temuan</th>
+<th>Lokasi</th>
+<th>Dampak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CR-01</td>
+<td><strong>Kritis</strong></td>
+<td>Total transaksi, PPN, kembalian, dan subtotal dipercaya dari browser</td>
+<td><code>penjualan.php</code> blok <code>process_transaction</code></td>
+<td>Penjual dapat memanipulasi total menjadi Rp1 untuk barang bernilai Rp20.000.</td>
+</tr>
+<tr>
+<td>CR-02</td>
+<td><strong>Kritis</strong></td>
+<td>Stok tidak divalidasi di server saat checkout</td>
+<td><code>penjualan.php</code>, <code>Barang::updateStok()</code></td>
+<td>Stok dapat menjadi negatif (oversell).</td>
+</tr>
+<tr>
+<td>CR-03</td>
+<td><strong>Tinggi</strong></td>
+<td>Penerimaan pembelian tidak mengecek status <code>pending</code></td>
+<td><code>pembelian.php</code> action <code>complete</code></td>
+<td>Tombol "Terima" ditekan dua kali membuat stok bertambah dua kali.</td>
+</tr>
+<tr>
+<td>CR-04</td>
+<td><strong>Tinggi</strong></td>
+<td>Status <code>rejected</code> dan kolom <code>alasan_tolak</code> tidak ada di schema</td>
+<td><code>database/schema.sql</code>, <code>pembelian.php</code></td>
+<td>Penolakan pembelian dilaporkan sukses, tetapi status tersimpan kosong.</td>
+</tr>
+<tr>
+<td>CR-05</td>
+<td><strong>Tinggi</strong></td>
+<td>Tidak ada proteksi CSRF pada form transaksi</td>
+<td><code>penjualan.php</code>, <code>pembelian.php</code></td>
+<td>Transaksi dapat dipalsukan dari situs lain selama session korban aktif.</td>
+</tr>
+<tr>
+<td>CR-06</td>
+<td><strong>Sedang</strong></td>
+<td>Tabel <code>payment</code> dan <code>mahasiswa</code> tidak ada di schema</td>
+<td><code>models/Payment.php</code>, <code>models/Mahasiswa.php</code></td>
+<td>Halaman Payment dan Registrasi mengalami fatal error.</td>
+</tr>
+<tr>
+<td>CR-07</td>
+<td><strong>Sedang</strong></td>
+<td>Penyesuaian stok dapat membuat stok negatif dan menimpa deskripsi barang</td>
+<td><code>stok.php</code>, <code>Barang::updateStok()</code></td>
+<td>Data stok tidak valid dan deskripsi barang hilang.</td>
+</tr>
+<tr>
+<td>CR-08</td>
+<td><strong>Sedang</strong></td>
+<td>Struk menampilkan user yang sedang login, bukan kasir transaksi</td>
+<td><code>struk.php</code></td>
+<td>Riwayat struk menjadi tidak akurat saat dibuka user lain.</td>
+</tr>
+<tr>
+<td>CR-09</td>
+<td><strong>Sedang</strong></td>
+<td>Session tidak diperbarui setelah login dan cookie kurang aman</td>
+<td><code>config/config.php</code>, <code>login.php</code>, <code>logout.php</code></td>
+<td>Rentan session fixation dan cookie theft.</td>
+</tr>
+<tr>
+<td>CR-10</td>
+<td><strong>Sedang</strong></td>
+<td>Nomor transaksi/faktur memakai <code>COUNT(*)</code></td>
+<td><code>models/Penjualan.php</code>, <code>models/Pembelian.php</code></td>
+<td>Nomor dapat duplikat saat transaksi bersamaan atau setelah data dihapus.</td>
+</tr>
+<tr>
+<td>CR-11</td>
+<td><strong>Rendah</strong></td>
+<td>Metode pembayaran dipilih di UI tetapi tidak disimpan</td>
+<td><code>penjualan.php</code></td>
+<td>Laporan tidak mengetahui metode pembayaran yang digunakan.</td>
+</tr>
+<tr>
+<td>CR-12</td>
+<td><strong>Rendah</strong></td>
+<td>Pembelian dibatasi oleh stok yang tersedia saat ini</td>
+<td><code>pembelian.php</code></td>
+<td>Barang masuk tidak bisa dibeli dalam jumlah besar, padahal pembelian menambah stok.</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Kritik dan Komentar</h3>
+<p>Secara umum aplikasi sudah memiliki struktur yang cukup baik: pemisahan model, penggunaan PDO prepared statement, pembatasan role, dan transaksi database pada proses pembelian. Namun, prinsip <strong>"jangan percaya input dari client"</strong> belum diterapkan pada proses checkout. Harga, subtotal, PPN, total, dan kembalian dikirim sebagai hidden input lalu langsung disimpan. Akibatnya, validasi yang terlihat di JavaScript hanya bersifat kosmetik karena dapat dilewati dengan mudah menggunakan alat seperti cURL atau Postman.</p>
+<p>Selain itu, beberapa fitur terlihat sudah dirancang di UI tetapi belum didukung database, misalnya metode pembayaran, status <code>rejected</code>, dan tabel <code>payment</code>. Hal ini menunjukkan adanya ketidaksesuaian antara tampilan, logika aplikasi, dan schema database.</p>
+<hr>
+<h2>BAB IV — PENGUJIAN SEBELUM PERBAIKAN</h2>
+<h3>4.1 Skenario dan Hasil</h3>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Skenario</th>
+<th>Hasil yang Diharapkan</th>
+<th>Hasil Aktual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-01</td>
+<td>Login dengan <code>admin / password</code></td>
+<td>Masuk ke dashboard</td>
+<td>Masuk ke dashboard</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>T-02</td>
+<td>Login dengan password salah</td>
+<td>Ditolak</td>
+<td>Ditolak</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>T-03</td>
+<td>Transaksi normal 2 barang × Rp10.000</td>
+<td>Total Rp20.000 + PPN</td>
+<td>Total sesuai</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>T-04</td>
+<td>Manipulasi <code>total_harga=1</code>, <code>total_bayar=1</code></td>
+<td>Ditolak</td>
+<td>Transaksi tersimpan dengan total Rp1</td>
+<td><strong>Gagal</strong></td>
+</tr>
+<tr>
+<td>T-05</td>
+<td>Checkout qty 5 dari stok 1</td>
+<td>Ditolak</td>
+<td>Transaksi tersimpan, stok menjadi <strong>-4</strong></td>
+<td><strong>Gagal</strong></td>
+</tr>
+<tr>
+<td>T-06</td>
+<td>Klik "Terima" pembelian dua kali</td>
+<td>Stok hanya bertambah sekali</td>
+<td>Stok bertambah dua kali</td>
+<td><strong>Gagal</strong></td>
+</tr>
+<tr>
+<td>T-07</td>
+<td>Tolak pembelian dengan alasan</td>
+<td>Status <code>rejected</code> + alasan tersimpan</td>
+<td>Status kosong, alasan tidak tersimpan</td>
+<td><strong>Gagal</strong></td>
+</tr>
+<tr>
+<td>T-08</td>
+<td>Buka halaman Payment</td>
+<td>Halaman tampil normal</td>
+<td>Fatal error: tabel <code>payment</code> tidak ada</td>
+<td><strong>Gagal</strong></td>
+</tr>
+<tr>
+<td>T-09</td>
+<td>Registrasi mahasiswa</td>
+<td>Registrasi berhasil</td>
+<td>Fatal error: tabel <code>mahasiswa</code> tidak ada</td>
+<td><strong>Gagal</strong></td>
+</tr>
+<tr>
+<td>T-10</td>
+<td>Penyesuaian stok -100 dari stok 5</td>
+<td>Ditolak</td>
+<td>Stok dapat menjadi negatif</td>
+<td><strong>Gagal</strong></td>
+</tr>
+<tr>
+<td>T-11</td>
+<td>Kirim transaksi tanpa CSRF token</td>
+<td>Ditolak</td>
+<td>Sebelum perbaikan tidak ada mekanisme CSRF</td>
+<td><strong>Gagal</strong></td>
+</tr>
+<tr>
+<td>T-12</td>
+<td>Buka struk transaksi milik kasir lain</td>
+<td>Nama kasir transaksi tampil</td>
+<td>Nama user yang sedang login tampil</td>
+<td><strong>Gagal</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Bukti Pengujian Awal</h3>
+<p><strong>T-04 — Manipulasi total transaksi</strong></p>
+<p>Request yang dikirim:</p>
+<pre><code class="language-text">items          = 2 × Rp10.000 (subtotal Rp20.000)
+total_harga    = 1
+total_bayar    = 1
+ppn            = 0
+</code></pre>
+<p>Hasil di database:</p>
+<pre><code class="language-text">penjualan.total_harga = 1.00
+penjualan.total_bayar = 1.00
+detail_penjualan.subtotal = 20000.00
+barang.stok: 5 -&gt; 3
+</code></pre>
+<p><strong>Komentar:</strong> server menyimpan total Rp1 walaupun detail transaksi bernilai Rp20.000. Ini adalah bug integritas data yang sangat serius.</p>
+<p><strong>T-05 — Oversell</strong></p>
+<pre><code class="language-text">barang.stok sebelum = 1
+quantity dikirim     = 5
+barang.stok sesudah = -4
+</code></pre>
+<p><strong>Komentar:</strong> validasi stok hanya ada di JavaScript. Request langsung ke server melewati validasi tersebut.</p>
+<p><strong>T-06 — Penerimaan pembelian ganda</strong></p>
+<pre><code class="language-text">stok sebelum = 3
+complete #1  -&gt; stok 5
+complete #2  -&gt; stok 7
+</code></pre>
+<p><strong>Komentar:</strong> action <code>complete</code> tidak memeriksa apakah pembelian masih <code>pending</code>.</p>
+<p><strong>T-07 — Penolakan pembelian</strong></p>
+<pre><code class="language-text">Aplikasi menampilkan: &quot;Pembelian telah ditolak&quot;
+Database status      : &quot;&quot; (kosong)
+Query alasan_tolak   : ERROR 1054 Unknown column 'alasan_tolak'
+</code></pre>
+<p><strong>Komentar:</strong> status <code>rejected</code> tidak ada pada <code>ENUM</code>, sehingga nilai tidak tersimpan dengan benar.</p>
+<p><strong>T-08 dan T-09 — Fatal error</strong></p>
+<pre><code class="language-text">Fatal error: Uncaught PDOException: SQLSTATE[42S02]:
+Base table or view not found: 1146 Table 'pos_minimart.payment' doesn't exist
+</code></pre>
+<pre><code class="language-text">Fatal error: Uncaught PDOException: SQLSTATE[42S02]:
+Base table or view not found: 1146 Table 'pos_minimart.mahasiswa' doesn't exist
+</code></pre>
+<hr>
+<h2>BAB V — PERBAIKAN YANG DILAKUKAN</h2>
+<h3>5.1 Ringkasan Perbaikan</h3>
+<table>
+<thead>
+<tr>
+<th>Temuan</th>
+<th>Perbaikan</th>
+<th>File yang Diubah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CR-01</td>
+<td>Server menghitung ulang harga, diskon, PPN, total, dan kembalian dari database</td>
+<td><code>penjualan.php</code></td>
+</tr>
+<tr>
+<td>CR-02</td>
+<td>Validasi stok + <code>SELECT ... FOR UPDATE</code> + pengurangan stok atomik</td>
+<td><code>penjualan.php</code>, <code>models/Barang.php</code></td>
+</tr>
+<tr>
+<td>CR-03</td>
+<td>Cek status <code>pending</code> dengan row lock sebelum menerima pembelian</td>
+<td><code>pembelian.php</code></td>
+</tr>
+<tr>
+<td>CR-04</td>
+<td>Menambah <code>rejected</code> pada ENUM dan kolom <code>alasan_tolak</code></td>
+<td><code>database/schema.sql</code>, <code>database/migration_code_review.sql</code></td>
+</tr>
+<tr>
+<td>CR-05</td>
+<td>Menambah CSRF token pada transaksi penjualan dan pembelian</td>
+<td><code>config/config.php</code>, <code>penjualan.php</code>, <code>pembelian.php</code></td>
+</tr>
+<tr>
+<td>CR-06</td>
+<td>Menambah tabel <code>payment</code> dan <code>mahasiswa</code></td>
+<td><code>database/schema.sql</code>, migrasi</td>
+</tr>
+<tr>
+<td>CR-07</td>
+<td>Stok tidak boleh negatif + audit <code>penyesuaian_stok</code></td>
+<td><code>models/Barang.php</code>, <code>stok.php</code>, schema</td>
+</tr>
+<tr>
+<td>CR-08</td>
+<td>Struk memakai nama kasir dari transaksi + escaping output</td>
+<td><code>models/Penjualan.php</code>, <code>struk.php</code></td>
+</tr>
+<tr>
+<td>CR-09</td>
+<td><code>session_regenerate_id(true)</code>, cookie HttpOnly/SameSite, logout membersihkan cookie</td>
+<td><code>login.php</code>, <code>config/config.php</code>, <code>logout.php</code></td>
+</tr>
+<tr>
+<td>CR-10</td>
+<td>Nomor transaksi/faktur memakai komponen acak</td>
+<td><code>models/Penjualan.php</code>, <code>models/Pembelian.php</code></td>
+</tr>
+<tr>
+<td>CR-11</td>
+<td>Menyimpan <code>metode_pembayaran</code> ke database</td>
+<td><code>penjualan.php</code>, <code>models/Penjualan.php</code>, schema</td>
+</tr>
+<tr>
+<td>CR-12</td>
+<td>Menghapus pembatasan qty pembelian terhadap stok saat ini</td>
+<td><code>pembelian.php</code></td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Perbaikan CR-01 — Hitung Ulang Total di Server</h3>
+<p><strong>Sebelum:</strong> total diambil langsung dari <code>$_POST</code>.</p>
+<pre><code class="language-php">$total_harga = floatval(sanitizeInput($_POST['total_harga'] ?? 0));
+$total_bayar = floatval(sanitizeInput($_POST['total_bayar'] ?? 0));
+$kembalian   = floatval(sanitizeInput($_POST['kembalian'] ?? 0));
+</code></pre>
+<p><strong>Sesudah:</strong> harga diambil dari tabel <code>barang</code>, lalu total dihitung ulang.</p>
+<pre><code class="language-php">$row_lock-&gt;execute([':id' =&gt; $barang_id]);
+$row = $row_lock-&gt;fetch(PDO::FETCH_ASSOC);
+
+$price       = (float)$row['harga_jual'];
+$line_total  = $price * $qty;
+$item_diskon = min((float)$data['diskon'], $line_total);
+$item_subtotal = $line_total - $item_diskon;
+
+$subtotal_setelah_diskon = max(0, $subtotal_kotor - $diskon_global);
+$ppn_nilai = round($subtotal_setelah_diskon * ($ppn_persen / 100));
+$total_harga = round($subtotal_setelah_diskon + $ppn_nilai);
+$kembalian = $total_bayar - $total_harga;
+
+if ($kembalian &lt; 0) {
+    throw new Exception('Jumlah pembayaran kurang dari total tagihan!');
+}
+</code></pre>
+<p>Dengan perbaikan ini, nilai <code>total_harga</code>, <code>ppn</code>, <code>kembalian</code>, <code>price</code>, dan <code>subtotal</code> yang dikirim browser tidak lagi dipercaya.</p>
+<h3>5.3 Perbaikan CR-02 — Stok Tidak Boleh Negatif</h3>
+<p><strong>Sebelum:</strong></p>
+<pre><code class="language-php">$barang-&gt;updateStok($item['id'], -$item['quantity']);
+</code></pre>
+<p><strong>Sesudah:</strong> validasi stok dilakukan di dalam transaksi dengan row lock, lalu pengurangan stok dilakukan secara atomik.</p>
+<pre><code class="language-php">$row_lock = $db-&gt;prepare(
+    &quot;SELECT id, nama_barang, harga_jual, stok
+     FROM barang WHERE id = :id FOR UPDATE&quot;
+);
+
+if ($qty &gt; $stock) {
+    throw new Exception(&quot;Stok '{$row['nama_barang']}' tidak mencukupi...&quot;);
+}
+
+if (!$barang-&gt;reduceStok($item['id'], $item['quantity'])) {
+    throw new Exception('Stok barang berubah saat transaksi diproses.');
+}
+</code></pre>
+<p>Method <code>reduceStok()</code> di <code>models/Barang.php</code>:</p>
+<pre><code class="language-php">UPDATE barang
+SET stok = stok - :jumlah
+WHERE id = :id AND stok &gt;= :jumlah
+</code></pre>
+<h3>5.4 Perbaikan CR-03 — Penerimaan Pembelian Idempoten</h3>
+<pre><code class="language-php">$lock_stmt = $db-&gt;prepare(
+    &quot;SELECT status FROM pembelian WHERE id = :id FOR UPDATE&quot;
+);
+$lock_stmt-&gt;execute([':id' =&gt; $pembelian_id]);
+$current = $lock_stmt-&gt;fetch(PDO::FETCH_ASSOC);
+
+if ($current['status'] !== 'pending') {
+    throw new Exception('Hanya pembelian berstatus Pending yang dapat diterima.');
+}
+</code></pre>
+<p>Dengan row lock dan pengecekan status, klik "Terima" berulang tidak lagi menambah stok berkali-kali.</p>
+<h3>5.5 Perbaikan CR-04 — Status Penolakan</h3>
+<p><strong>Schema sebelum:</strong></p>
+<pre><code class="language-sql">status ENUM('pending', 'completed') DEFAULT 'pending'
+</code></pre>
+<p><strong>Schema sesudah:</strong></p>
+<pre><code class="language-sql">status ENUM('pending', 'completed', 'rejected') DEFAULT 'pending',
+alasan_tolak TEXT
+</code></pre>
+<p><strong>Query penolakan sesudah:</strong></p>
+<pre><code class="language-php">UPDATE pembelian
+SET status = 'rejected', alasan_tolak = :alasan
+WHERE id = :id
+</code></pre>
+<h3>5.6 Perbaikan CR-05 — CSRF Token</h3>
+<p>Helper pada <code>config/config.php</code>:</p>
+<pre><code class="language-php">function csrfToken() {
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function verifyCsrfToken($token) {
+    return is_string($token)
+        &amp;&amp; !empty($_SESSION['csrf_token'])
+        &amp;&amp; hash_equals($_SESSION['csrf_token'], $token);
+}
+</code></pre>
+<p>Token diverifikasi pada proses checkout penjualan dan seluruh action pembelian.</p>
+<h3>5.7 Perbaikan CR-07 — Audit Penyesuaian Stok</h3>
+<p>Tabel baru:</p>
+<pre><code class="language-sql">CREATE TABLE penyesuaian_stok (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    barang_id INT,
+    user_id INT,
+    perubahan INT NOT NULL,
+    alasan TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+</code></pre>
+<p>Penyesuaian sekarang memakai <code>adjustStok()</code> yang menolak stok negatif, lalu menyimpan alasan ke tabel audit. Kolom <code>deskripsi</code> barang tidak lagi ditimpa.</p>
+<h3>5.8 Perbaikan CR-08 — Kasir pada Struk</h3>
+<p>Model <code>Penjualan::readOne()</code> sekarang mengambil dan menyimpan alias <code>kasir</code>, lalu struk menampilkannya:</p>
+<pre><code class="language-php">$this-&gt;kasir = $row['kasir'] ?? null;
+</code></pre>
+<pre><code class="language-php">&lt;span&gt;&lt;?php echo htmlspecialchars($penjualan-&gt;kasir ?: $_SESSION['nama_lengkap']); ?&gt;&lt;/span&gt;
+</code></pre>
+<h3>5.9 Perbaikan CR-09 — Session</h3>
+<pre><code class="language-php">session_regenerate_id(true);
+</code></pre>
+<pre><code class="language-php">ini_set('session.cookie_httponly', '1');
+ini_set('session.cookie_samesite', 'Lax');
+</code></pre>
+<p>Logout sekarang menghapus <code>$_SESSION</code>, cookie session, lalu <code>session_destroy()</code>.</p>
+<hr>
+<h2>BAB VI — PENGUJIAN SETELAH PERBAIKAN</h2>
+<h3>6.1 Hasil Regression Test Otomatis</h3>
+<p>Perintah:</p>
+<pre><code class="language-bash">php tests/code_review_test.php
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">[PASS] Login admin berhasil
+[PASS] CSRF token tersedia pada halaman penjualan
+[PASS] Transaksi tanpa CSRF token ditolak
+[PASS] Pembayaran lebih kecil dari hasil hitung server ditolak
+[PASS] Server mengabaikan total_harga/ppn palsu dan menghitung ulang
+[PASS] Metode pembayaran tersimpan
+[PASS] Stok berkurang tepat 2
+[PASS] Pembelian melebihi stok ditolak oleh server
+[PASS] Pembelian dengan jumlah melebihi stok saat ini tetap boleh dibuat (barang masuk)
+[PASS] Penerimaan pembelian menambah stok sekali (3 + 10)
+[PASS] Klik &quot;Terima&quot; kedua kali ditolak dan stok tidak bertambah lagi
+[PASS] Pembelian dapat ditolak dengan status dan alasan tersimpan
+[PASS] Penyesuaian stok yang membuat stok negatif ditolak
+[PASS] Penyesuaian stok valid tersimpan di audit dan deskripsi barang tidak tertimpa
+
+=====================================
+PASS: 14 | FAIL: 0
+=====================================
+</code></pre>
+<h3>6.2 Perbandingan Sebelum dan Sesudah</h3>
+<table>
+<thead>
+<tr>
+<th>Skenario</th>
+<th>Sebelum</th>
+<th>Sesudah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manipulasi total menjadi Rp1</td>
+<td>Diterima, total tersimpan Rp1</td>
+<td>Ditolak, total dihitung ulang dari database</td>
+</tr>
+<tr>
+<td>Checkout qty 5 dari stok 1</td>
+<td>Diterima, stok -4</td>
+<td>Ditolak, stok tetap 1</td>
+</tr>
+<tr>
+<td>Terima pembelian dua kali</td>
+<td>Stok bertambah dua kali</td>
+<td>Klik kedua ditolak</td>
+</tr>
+<tr>
+<td>Tolak pembelian</td>
+<td>Status kosong</td>
+<td>Status <code>rejected</code>, alasan tersimpan</td>
+</tr>
+<tr>
+<td>Buka halaman Payment</td>
+<td>Fatal error</td>
+<td>Halaman tampil normal</td>
+</tr>
+<tr>
+<td>Registrasi mahasiswa</td>
+<td>Fatal error</td>
+<td>Registrasi berhasil</td>
+</tr>
+<tr>
+<td>Penyesuaian stok -100</td>
+<td>Stok negatif</td>
+<td>Ditolak</td>
+</tr>
+<tr>
+<td>Transaksi tanpa CSRF</td>
+<td>Diterima</td>
+<td>Ditolak</td>
+</tr>
+<tr>
+<td>Struk kasir lain</td>
+<td>Nama user yang login</td>
+<td>Nama kasir transaksi</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Bukti Setelah Perbaikan</h3>
+<p><strong>Manipulasi total ditolak:</strong></p>
+<pre><code class="language-text">Error: Jumlah pembayaran kurang dari total tagihan!
+Jumlah penjualan baru: 0
+Stok barang tetap: 5
+</code></pre>
+<p><strong>Total dihitung ulang walaupun client memalsukan data:</strong></p>
+<pre><code class="language-text">Request client : total_harga=1, ppn=0, total_bayar=25000
+Database       : total_harga=22000, ppn=2000, kembalian=3000
+Metode         : BCA
+Stok           : 5 -&gt; 3
+</code></pre>
+<p><strong>Oversell ditolak:</strong></p>
+<pre><code class="language-text">Error: Stok 'Test Barang B' tidak mencukupi (tersedia 1, diminta 5).
+Stok tetap 1; tidak ada transaksi baru.
+</code></pre>
+<p><strong>Penerimaan pembelian idempoten:</strong></p>
+<pre><code class="language-text">complete #1: stok 3 -&gt; 13
+complete #2: Error: Hanya pembelian berstatus Pending yang dapat diterima.
+Stok tetap 13.
+</code></pre>
+<p><strong>Penolakan pembelian:</strong></p>
+<pre><code class="language-text">id | status   | alasan_tolak
+2  | rejected | Harga tidak sesuai
+</code></pre>
+<hr>
+<h2>BAB VII — KESIMPULAN DAN REKOMENDASI</h2>
+<h3>7.1 Kesimpulan</h3>
+<ol>
+<li>Aplikasi POS Minimart memiliki fitur yang cukup lengkap, tetapi masih mengandung <strong>dua bug kritis</strong> pada proses penjualan, yaitu manipulasi total transaksi dan oversell.</li>
+<li>Masih ditemukan <strong>ketidaksesuaian schema database</strong> dengan kode aplikasi, sehingga fitur pembelian, payment, dan registrasi tidak berjalan sebagaimana mestinya.</li>
+<li>Praktik keamanan dasar seperti CSRF, regenerasi session, dan validasi stok di server belum diterapkan.</li>
+<li>Setelah perbaikan, seluruh skenario regression test (<strong>14/14</strong>) lulus. Total transaksi kini dihitung ulang di server, stok tidak dapat negatif, pembelian tidak dapat diterima dua kali, dan penolakan pembelian tersimpan dengan benar.</li>
+</ol>
+<h3>7.2 Rekomendasi</h3>
+<ol>
+<li>Terapkan <strong>CSRF token pada seluruh form POST</strong>, bukan hanya transaksi penjualan dan pembelian.</li>
+<li>Gunakan <strong>environment variable</strong> untuk konfigurasi database; jangan hardcode kredensial.</li>
+<li>Jangan tampilkan pesan exception database mentah kepada pengguna; gunakan logging.</li>
+<li>Tambahkan <strong>rate limiting</strong> dan <strong>password policy</strong> pada login.</li>
+<li>Tambahkan <strong>pagination</strong> pada tabel barang, penjualan, dan pembelian.</li>
+<li>Pisahkan logika bisnis checkout ke service/model khusus agar lebih mudah diuji.</li>
+<li>Tambahkan <strong>audit log</strong> untuk perubahan harga, diskon, dan penghapusan data.</li>
+<li>Perbaiki dokumentasi <code>README.md</code> agar sesuai dengan aplikasi Minimart (saat ini masih menyebut "Apotek" dan "Obat").</li>
+<li>Jalankan pengujian beban dan pengujian keamanan lanjutan sebelum aplikasi digunakan secara produksi.</li>
+</ol>
+<hr>
+<h2>LAMPIRAN</h2>
+<h3>A. File yang Diubah</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Perubahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config/config.php</code></td>
+<td>Cookie session, CSRF helper</td>
+</tr>
+<tr>
+<td><code>login.php</code></td>
+<td>Regenerasi session</td>
+</tr>
+<tr>
+<td><code>logout.php</code></td>
+<td>Pembersihan session dan cookie</td>
+</tr>
+<tr>
+<td><code>penjualan.php</code></td>
+<td>Rekalkulasi total, validasi stok, CSRF, metode pembayaran</td>
+</tr>
+<tr>
+<td><code>models/Penjualan.php</code></td>
+<td>Kolom kasir &amp; metode, nomor transaksi acak</td>
+</tr>
+<tr>
+<td><code>models/Barang.php</code></td>
+<td><code>reduceStok()</code>, <code>adjustStok()</code></td>
+</tr>
+<tr>
+<td><code>models/Pembelian.php</code></td>
+<td>Nomor faktur acak</td>
+</tr>
+<tr>
+<td><code>pembelian.php</code></td>
+<td>Idempotensi penerimaan, penolakan, CSRF, validasi qty</td>
+</tr>
+<tr>
+<td><code>stok.php</code></td>
+<td>Stok tidak negatif, audit penyesuaian</td>
+</tr>
+<tr>
+<td><code>struk.php</code></td>
+<td>Kasir transaksi &amp; escaping</td>
+</tr>
+<tr>
+<td><code>database/schema.sql</code></td>
+<td>Kolom/tabel baru</td>
+</tr>
+<tr>
+<td><code>database/migration_code_review.sql</code></td>
+<td>Migrasi untuk database lama</td>
+</tr>
+<tr>
+<td><code>tests/code_review_test.php</code></td>
+<td>Regression test otomatis</td>
+</tr>
+</tbody>
+</table>
+<h3>B. Cara Menjalankan Aplikasi dan Pengujian</h3>
+<pre><code class="language-bash"># 1. Import database
+mysql -u root &lt; database/schema.sql
+
+# 2. Untuk database lama, jalankan migrasi
+mysql -u root pos_minimart &lt; database/migration_code_review.sql
+
+# 3. Jalankan aplikasi
+php -S 127.0.0.1:8080 -t .
+
+# 4. Jalankan regression test (di terminal lain)
+php tests/code_review_test.php
+</code></pre>
+<h3>C. Catatan Keterbatasan</h3>
+<ul>
+<li>Pengujian dilakukan pada lingkungan lokal, bukan produksi.</li>
+<li>Pengujian keamanan bersifat dasar dan tidak menggantikan penetration test profesional.</li>
+<li>Pengujian performa/beban tidak termasuk dalam ruang lingkup laporan ini.</li>
+<li>Data uji dibuat sementara dan dihapus kembali oleh script pengujian.</li>
+</ul>
+<p><br></p>
+<hr>
+<p><strong>Disusun oleh:</strong></p>
+<p><strong>Muhammad Naufal Nurelghazy</strong><br>
+NIM 4112755201250129<br>
+Kelas IF-2-KM<br>
+Mata Kuliah Proyek Web<br>
+Dosen: Deden</p>
+</body>
+</html>
